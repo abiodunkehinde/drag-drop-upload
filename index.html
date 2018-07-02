@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Drag & Drop</title>
+  <style>
+    body { background: #f1f2f6; height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+    .dropzone { width: 300px; height: 200px; border: 3px dashed #57606f; border-radius: 16px; display: flex; justify-content: center; align-items: center; font-size: 1.2em; transition: 0.3s; }
+    .dropzone.dragover { background: #dfe4ea; border-color: #2f3542; }
+  </style>
+</head>
+<body>
+  <div class="dropzone" id="dropzone" ondrop="drop(event)" ondragover="allowDrop(event)" ondragleave="leave(event)">
+    Drop files here
+  </div>
+  <script>
+    function allowDrop(e) { e.preventDefault(); e.target.classList.add('dragover'); }
+    function leave(e) { e.target.classList.remove('dragover'); }
+    function drop(e) {
+      e.preventDefault(); e.target.classList.remove('dragover');
+      alert(`Dropped ${e.dataTransfer.files.length} file(s)`);
+    }
+  </script>
+</body>
+</html>
